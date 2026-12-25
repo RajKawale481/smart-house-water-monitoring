@@ -5,7 +5,11 @@ import { fileURLToPath } from 'node:url';
 import { createApp } from './src/app.js';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-const dataDir = join(root, 'data');
+// Vercel functions have a read-only project directory. Keep the demo database
+// in its per-instance scratch directory there; local development keeps data/.
+const dataDir = process.env.VERCEL
+  ? join(process.env.TMPDIR || '/tmp', 'smart-house-water-monitoring')
+  : join(root, 'data');
 await mkdir(dataDir, { recursive: true });
 const app = await createApp(join(dataDir, 'water.sqlite'));
 const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.svg':'image/svg+xml' };

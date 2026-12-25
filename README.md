@@ -18,6 +18,10 @@ npm start
 
 Open <http://localhost:3000>. Set `PORT` to use a different local port. `npm run dev` restarts the server when server files change. The SQLite database is created at `data/water.sqlite` on first run. The `data` directory is ignored by Git.
 
+## Deploy on Vercel
+
+The root `server.ts` is Vercel's Node server entry point. On Vercel, the demo SQLite file is placed in the function's temporary `/tmp` directory so the app can start despite the read-only project filesystem. This storage is per-instance and temporary: simulation history and settings can reset when Vercel replaces an instance. Use a hosted database before relying on persistent history or real hardware control.
+
 ## Simulation
 
 The server advances the model once per second. Configured use drains the upper tank; the pump transfers configured water from ground to upper storage. In automatic mode, the pump starts when the upper tank is at or below the low threshold, and stops at the target, on source depletion, or at destination capacity. Manual start is available only in manual mode. Commands are checked on the server for enabled pump, source water and destination capacity. Changing simulated levels and using the empty-source demo are available under Tank monitoring and Settings.
