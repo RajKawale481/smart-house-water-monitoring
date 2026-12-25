@@ -20,7 +20,7 @@ Open <http://localhost:3000>. Set `PORT` to use a different local port. `npm run
 
 ## Deploy on Vercel
 
-The root `server.ts` is Vercel's Node server entry point. On Vercel, the demo SQLite file is placed in the function's temporary `/tmp` directory so the app can start despite the read-only project filesystem. This storage is per-instance and temporary: simulation history and settings can reset when Vercel replaces an instance. Use a hosted database before relying on persistent history or real hardware control.
+The root `server.ts` is Vercel's Node server entry point, and `vercel.json` routes the clean `/` URL to the dashboard. On Vercel, the demo SQLite file is placed in the function's temporary `/tmp` directory so the app can start despite the read-only project filesystem. This storage is per-instance and temporary: simulation history and settings can reset when Vercel replaces an instance. Use a hosted database before relying on persistent history or real hardware control.
 
 ## Simulation
 
