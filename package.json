@@ -1,0 +1,9 @@
+{
+  "name": "smart-house-water-monitoring",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dual tank monitoring and automatic water management demonstration",
+  "type": "module",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "engines": { "node": ">=22" }
+}
