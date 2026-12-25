@@ -4,7 +4,11 @@ import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp } from './src/app.js';
 
-const root = fileURLToPath(new URL('.', import.meta.url));
+// Resolve bundled static files from the Vercel project root. The local server
+// still resolves relative to this module so `npm start` works from any cwd.
+const root = process.env.VERCEL
+  ? process.cwd()
+  : fileURLToPath(new URL('.', import.meta.url));
 // Vercel functions have a read-only project directory. Keep the demo database
 // in its per-instance scratch directory there; local development keeps data/.
 const dataDir = process.env.VERCEL
