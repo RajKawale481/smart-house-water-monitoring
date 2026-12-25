@@ -35,7 +35,6 @@ All routes are served by the same local Node process:
 | Method | Path | Purpose |
 | --- | --- | --- |
 | GET | `/api/state` | Current simulation state and dashboard history |
-| GET | `/api/source?file=javascript` or `?file=cpp` | Read-only source view for the dashboard Code & firmware page |
 | GET | `/api/readings?limit=240` | Persisted tank readings |
 | GET | `/api/events?limit=80` | Timestamped activity |
 | GET | `/api/report.csv` | Download recent event history |
@@ -50,7 +49,7 @@ Rejected requests return a JSON `error` and a 4xx status. Pump command confirmat
 
 The `hardware/arduino/WaterManagementController/WaterManagementController.ino` file contains a board-neutral Arduino sketch scaffold for the dual-tank state machine. Its hardware hooks intentionally report unavailable and the pump path is disabled until the actual sensor drivers, wiring, pump topology, and fail-safe output behavior are implemented and reviewed. It does not assume a sensor type, pinout, tank capacity, or transport protocol.
 
-The `hardware/esp32/SmartWaterController.ino` file is the ESP32 sketch supplied for this project and is also visible from the dashboard's **Code & firmware** page beside the dashboard JavaScript. That sketch assumes an ESP32 DevKit V1, two HC-SR04 sensors, a SIM800L on UART2, an I2C LCD, and an active-low relay on its documented pin map. Those assumptions come from the supplied source and must be checked against the real build before wiring or powering hardware. In particular, confirm the relay polarity and pump topology, use suitable level shifting for sensor/module signals, replace the Wi-Fi and phone placeholders locally, and do not expose its unauthenticated local HTTP control endpoint to an untrusted network. The ESP32 sketch has not been bench-tested against the physical system.
+The `hardware/esp32/SmartWaterController.ino` file is the ESP32 sketch supplied for this project and is kept as a firmware source file in this repository. It is not exposed through the dashboard website. That sketch assumes an ESP32 DevKit V1, two HC-SR04 sensors, a SIM800L on UART2, an I2C LCD, and an active-low relay on its documented pin map. Those assumptions come from the supplied source and must be checked against the real build before wiring or powering hardware. In particular, confirm the relay polarity and pump topology, use suitable level shifting for sensor/module signals, replace the Wi-Fi and phone placeholders locally, and do not expose its unauthenticated local HTTP control endpoint to an untrusted network. The ESP32 sketch has not been bench-tested against the physical system.
 
 `src/hardware.js` defines the website-side adapter boundary for controller status, tank readings and health, pump status and commands. The default web adapter reports disconnected and refuses reads/commands. Implement an HTTP or MQTT adapter only after obtaining the actual controller firmware protocol. Do not forward simulation readings as hardware data. Preserve physical safety circuitry. GSM/SMS delivery is not implemented; the interface reports that honestly.
 
