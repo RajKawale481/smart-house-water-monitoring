@@ -1,0 +1,12 @@
+/* Small, fast overrides for keyboard, touch and compact viewport use. */
+.sidebar{height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d4dde5 transparent;scroll-padding-block:14px}
+.sidebar::-webkit-scrollbar{width:5px}.sidebar::-webkit-scrollbar-thumb{background:#d4dde5;border-radius:5px}
+.level-track span{background:#438fc7}
+button,a,input,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2e80bd;outline-offset:2px}
+.button{min-height:36px}
+@media(max-height:700px) and (min-width:701px){.sidebar{padding-top:17px}.site-chip{margin-top:20px;margin-bottom:18px}nav a,.sidebar-bottom>a{padding-top:9px;padding-bottom:9px}.user{padding-top:12px}}
+@media(max-width:900px){.content{padding-left:22px;padding-right:22px}.topbar{padding-left:22px;padding-right:22px}.grid-4{gap:10px}.metric{padding:13px}.two-panel{gap:10px}}
+@media(max-width:700px){.content{padding:17px 13px}.topbar{padding:0 13px}.page-head{margin-bottom:17px}.page-head p{max-width:32ch;line-height:1.45}.head-right{gap:6px}.head-right>.button{min-height:36px}.cards{gap:9px}.tank-card{padding:13px}.tank-body{gap:10px}.tank-svg{width:78px;height:110px}.section-title{margin:17px 0 9px}.section-title h2{font-size:12px}.chart-card,.control-card{padding:12px}.chart{height:112px}.form-card{padding:14px}.field-grid{grid-template-columns:1fr 1fr}.field input,.field select{min-height:40px}.toggle-row{gap:10px}.table-card{border-radius:8px}.table-wrap{overscroll-behavior-x:contain}.sidebar{box-shadow:8px 0 24px #172b3d1a}.sidebar.open{width:min(280px,84vw)}}
+@media(max-width:390px){.grid-4{grid-template-columns:1fr 1fr}.metric{padding:10px}.metric-top{font-size:9px}.metric-icon{width:24px;height:24px}.metric-value{font-size:19px}.tank-body{gap:5px}.tank-svg{width:70px}.big-percent{font-size:23px}.litres{font-size:10px}.tank-bottom{font-size:8px}.page-head h1{font-size:18px}.head-right .button{padding:7px}.field-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
